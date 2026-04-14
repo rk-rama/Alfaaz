@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dil-e-Dastan | Romantic</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Poppins:ital,wght@0,300;1,400&display=swap');
+
+        :root {
+            --romance-red: #ff4d6d;
+            --deep-dark: #0a0101;
+            --gold: #ffb703;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--deep-dark);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Falling Petals Canvas */
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #450a0a 0%, var(--deep-dark) 80%);
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(4rem, 15vw, 7rem);
+            color: var(--romance-red);
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.6);
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--gold);
+        }
+
+        /* Scroll Effect Card */
+        .shayari-container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 100px 20px;
+        }
+
+        .section-wrapper {
+            margin-bottom: 250px;
+            opacity: 0;
+            filter: blur(10px); /* Romantic Blur Effect */
+            transform: scale(0.8) translateY(50px);
+            transition: all 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .section-wrapper.active {
+            opacity: 1;
+            filter: blur(0);
+            transform: scale(1) translateY(0);
+        }
+
+        .romantic-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 77, 109, 0.2);
+            padding: 40px;
+            border-radius: 50px 0 50px 0; /* Unique Romantic Shape */
+            position: relative;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .category-name {
+            font-family: 'Dancing Script', cursive;
+            color: var(--romance-red);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .text {
+            font-size: clamp(1.2rem, 5vw, 1.8rem);
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-weight: 300;
+            font-style: italic;
+            text-shadow: 0 0 5px rgba(255,255,255,0.2);
+        }
+
+        .title {
+            color: var(--gold);
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .floating { animation: float 3s ease-in-out infinite; }
+
+        footer { text-align: center; padding: 50px; color: #444; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+
+    <section class="hero">
+        <h1 class="floating">Alfaaz ❤️</h1>
+        <p>SiriYaar Ki Mohabbat...</p>
+        <div style="margin-top: 40px; color: rgba(255,255,255,0.3); font-size: 0.8rem;">Scroll Karein</div>
+    </section>
+
+    <div class="shayari-container" id="list">
+        </div>
+
+    <footer>Sabhi 19 Jazbaat mehfooz hain ❤️</footer>
+
+    <script>
+        const shayaris = [
+            // 1. Ishq aur Tareef (The Romantic Collection)
+            { cat: 'Ishq & Tareef', title: 'Isharon ki Baat', text: 'Isharon ko samjh lo tum, mujhe batana nahi aata, Ishq bahot hai tumse, lekin jatana nahi aata.' },
+            { cat: 'Ishq & Tareef', title: 'Radha-Krishn Jaisa Ishq', text: 'Woh chand bhi tumhare samne sada lage, hoor feeki tumhara noor zyada lage. Aur mat pucha karo kaise lagte ho tum mujhe, tum mujhe aise lagte ho jaise Krishn ko Radha lage.' },
+            { cat: 'Ishq & Tareef', title: 'Saadgi Par Mar Mitna', text: 'Tumhein kya zarurat hai sajne sanwarne ki, hum toh teri saadgi par marte hain. Aur yakeen na aaye humari baat par, toh kabhi meri nazar se khud ko dekhna, munh se "Radha" na nikle toh kehna.' },
+            { cat: 'Ishq & Tareef', title: 'Aaina aur Tasveer', text: 'Hath se hath milakar lakeer dekhta hoon, tere aage toh main khud ko fakeer dekhta hoon. Rab jaisi mohabbat tujhse ho gayi hai, main aaina dekhne se pehle teri tasveer dekhta hoon.' },
+            { cat: 'Ishq & Tareef', title: 'Puchne ka Andaaz', text: 'Jaante hue bhi anjaan bante ho, is tarah mujhe pareshan karte ho. Puchhte ho mujhse kya pasand hai, jawab khud ho, phir bhi sawal karte ho.' },
+            { cat: 'Ishq & Tareef', title: 'Khuda ki Karigari', text: 'Aankhon se sawal puchna kisne sikhaya aapko? Muskura kar maar dena kisne sikhaya aapko? Jee karta hai aapko baith takta rahoon, khuda ne itna khubsurat banaya hai aapko.' },
+            { cat: 'Ishq & Tareef', title: 'Saans Ban Jao', text: 'Mohabbat ka dharam rakh lo, wafa ki shaan ban jao. Meri jaan lo toh tum, ya meri jaan ban jao.' },
+
+            // 2. Waade aur Gehrai (The Soulful Collection)
+            { cat: 'Waade & Gehrai', title: 'Tumhe Kya Likhun?', text: 'Kya likhun tumhe jisse tum sirf meri raho? Sukun likhunga toh mukar jaogi, mausam likhunga toh badal jaogi... Toh maine socha ki tumhe "Saans" likhta hoon, jab tak rahunga saath mein, jis din chali jaogi, main bhi tumhare saath chala jaunga.' },
+            { cat: 'Waade & Gehrai', title: 'Ghar Basane ki Dua', text: 'Mere ghar mein savera ho jayega, jab tera ghar mera ho jayega. Kitna khushnaseeb hoga woh pal, jis din tera aur mera saath ek ho jayega.' },
+            { cat: 'Waade & Gehrai', title: 'Phere ka Waada', text: 'Faasle chahe tu jitne le le, dil ko bhi tu mere le le. Agar mujh ko dena hai kuch toh, saath mere tu phere le le.' },
+            { cat: 'Waade & Gehrai', title: 'Kami Ka Ehsas', text: 'Chehre pe muskurahat, aankhon mein nami hai, aur waise toh sab kuch hai mere paas, bas aapki kami hai.' },
+            { cat: 'Waade & Gehrai', title: 'Jaun Elia ka Sher', text: 'Har baar kaha dil se, chal bhool ja usko. Har baar kaha dil se, chal bhool ja usko. Har baar dil ne kaha, tum dil se nahi kehte.' },
+
+            // 3. Thodi Masti, Thoda Sach (The Quirky & Realistic)
+            { cat: 'Masti & Sach', title: 'Pyaari Jalan', text: 'Chaand ko chor dekhta hai, suraj mor dekhta hai. Humein bohot bura lagta hai, jab aapko koi aur dekhta hai.' },
+            { cat: 'Masti & Sach', title: 'Bhulakkad Aashiq', text: 'Teri aankhein dekh main baatein bhool gaya, rakha jo phool tha laana bhool gaya. Tum itni khoobsurat ho main kaise bayaan karoon, chhodo yaar main aage ki line bhool gaya.' },
+            { cat: 'Masti & Sach', title: 'I Love You ki Farmaish', text: 'Ye aankhein tarasti hain tumko dekhne ko, tum apne dil ka darwaza khol do. Aur mere kaan kuch sun-na chahte hain, aap jaldi se "I love you" bol do.' },
+            { cat: 'Masti & Sach', title: 'Sharab aur Gulab', text: 'Main tod leta agar tu gulab hoti, main jawab banta agar tu sawal hoti. Sab jaante hain main nasha nahi karta, main bhi pee leta agar tu sharab hoti.' },
+            { cat: 'Masti & Sach', title: 'Khilona', text: 'Main uska babu tha, woh meri sona, woh meri mohabbat thi aur main uska khilona.' },
+            { cat: 'Masti & Sach', title: '25 vs 50 saal', text: 'Ek ladki ke baap ko 25 saal ke ladke mein woh sab chahiye, jise haasil karne mein unhe khud 50 saal lag gaye.' },
+            { cat: 'Masti & Sach', title: 'Khamoshi', text: 'Shuruwat mein khamoshi ko samajhne wale, ant mein cheekhein bhi ansuni kar dete hain.' }
+        ];
+
+        const list = document.getElementById('list');
+
+        // Render All
+        shayaris.forEach(s => {
+            const div = document.createElement('div');
+            div.className = 'section-wrapper';
+            div.innerHTML = `
+                <div class="romantic-card">
+                    <span class="category-name">${s.cat}</span>
+                    <p class="text">"${s.text}"</p>
+                    <p class="title">— ${s.title}</p>
+                </div>
+            `;
+            list.appendChild(div);
+        });
+
+        // Scroll Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.section-wrapper').forEach(card => observer.observe(card));
+
+        // ROSE PETALS EFFECT (Canvas)
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const petals = [];
+        class Petal {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 5 + 2;
+                this.speed = Math.random() * 1 + 0.5;
+                this.angle = Math.random() * 360;
+                this.spin = Math.random() * 0.2 - 0.1;
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle * Math.PI / 180);
+                ctx.fillStyle = "#ff4d6d";
+                ctx.beginPath();
+                ctx.ellipse(0, 0, this.size, this.size/2, 0, 0, 2 * Math.PI);
+                ctx.fill();
+                ctx.restore();
+            }
+            update() {
+                this.y += this.speed;
+                this.angle += this.spin;
+                if(this.y > canvas.height) this.y = -10;
+            }
+        }
+
+        for(let i=0; i<50; i++) petals.push(new Petal());
+
+        function animate() {
+            ctx.clearRect(0,0, canvas.width, canvas.height);
+            petals.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
